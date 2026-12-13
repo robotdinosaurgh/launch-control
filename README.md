@@ -38,7 +38,7 @@ Never expose this server on a public network.
 
 Click **New project**. Under **Start from**, choose a blank project or the template *Indie game, from prototype to release*, which adds milestones, tasks with dependencies, risks and a release checklist, without any dates, estimates or scores: everything in it is a suggestion to change. A project file from another Launch Control is imported under **Backups and transfer**.
 
-The [user guide](docs/USER_GUIDE.md) explains every page.
+New to Launch Control? [A first guide](docs/GETTING_STARTED.md) walks you through your first project. The [user guide](docs/USER_GUIDE.md) explains every page.
 
 ## Your data
 
@@ -52,6 +52,7 @@ The [user guide](docs/USER_GUIDE.md) explains every page.
 
 ## Documentation
 
+- [A first guide](docs/GETTING_STARTED.md): your first project, and what each page is for.
 - [User guide](docs/USER_GUIDE.md): every page, backups and recovery.
 - [Development](docs/DEVELOPMENT.md): code layout, tests, building the UI and the Windows package.
 - [Specification](docs/spec/01_Specification.md), [decision log](docs/DECISIONS.md) and [status](docs/STATUS.md).

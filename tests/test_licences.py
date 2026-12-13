@@ -10,7 +10,7 @@ import unittest
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 INVENTORY = ROOT / "docs" / "DEPENDENCIES.md"
 PUBLIC = ["README.md", "CHANGELOG.md", "SECURITY.md", "CONTRIBUTING.md", "docs/DEPENDENCIES.md"]
-PUBLIC += ["docs/USER_GUIDE.md", "docs/DEVELOPMENT.md", "docs/RELEASE.md"]
+PUBLIC += ["docs/USER_GUIDE.md", "docs/GETTING_STARTED.md", "docs/DEVELOPMENT.md", "docs/RELEASE.md"]
 
 
 def load(name):

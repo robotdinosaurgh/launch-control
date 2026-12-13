@@ -2,6 +2,10 @@
 
 Newest first. Each entry: date, decision, rationale, consequences. Supersede entries rather than editing them.
 
+## 2026-12-13 — A first guide beside the user guide
+
+**D-079 A guide for new users is a document of its own, `docs/GETTING_STARTED.md`** (owner asked for it, 2026-12-13; the wording is the builder's). It walks through a first project and says in a few lines what each page is for; the README links it, and `tests/test_licences.py` checks its links with the other public documents. `docs/USER_GUIDE.md` is unchanged and stays the reference for every rule. *Rejected:* rewriting the user guide in its place, which would lose detail that the README and SECURITY.md link to. No change to the program. *Consequence:* a page that is added or renamed is described in both documents.
+
 ## 2026-12-13 — The virtual machine's second snapshot
 
 **D-078 Release tests start from a snapshot that already has the standard account** (owner, 2026-12-13). "clean-standard" is "clean" plus the standard local account, signed in once, and nothing else; `packaging/CHECKLIST.md` says how it is made and that "clean" is kept. The 0.1.1 test started from it. *Why:* the account was made by hand for every run. The record of a run names its snapshot.

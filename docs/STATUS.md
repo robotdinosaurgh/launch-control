@@ -2,7 +2,15 @@
 
 Read docs/spec, README, docs/DECISIONS.md and the latest review in docs/reviews before making changes. Do not commit private data. Do not make destructive changes, schema changes or commits without owner approval.
 
-## Current work: 0.1.1 done — released, public (D-077, D-078)
+## Current work: a first guide for new users (D-079; committed on its branch, not pushed)
+
+- New `docs/GETTING_STARTED.md`: what the app is, eight first steps (start, look around, new project from the template, Overview, a task, a milestone review, budget, backup and quit), each page in a few lines, and "Good to know". Page, button and field names were read from `frontend/src`; the steps were not clicked through in the running app.
+- `README.md` links it under "Your first project" and "Documentation". `tests/test_licences.py` has it in `PUBLIC`. `docs/USER_GUIDE.md` is unchanged.
+- Not in the 0.1.1 package or its notes.
+
+**Checks run:** `python -m unittest tests.test_licences`: 16 tests OK. The whole suite was not run: only documents and that test's list changed. `check_package.py --private-words` (the owner's list, run with `.venv\Scripts\python.exe`, as `py -3.12` finds no Python 3.12 here): the working tree, 106 files read, 0 found; copies of the five changed files in a folder, 5 files read, 0 found (the working-tree form does not read `docs`).
+
+## Previous: 0.1.1 done — released, public (D-077, D-078)
 
 **Released (2026-12-13):** the owner published the GitHub Release `v0.1.1` in the public repository at 2026-12-13T09:14:40Z. Its files: `LaunchControl-0.1.1-windows-x64.zip` (16,372,180 bytes) and its `.sha256`. The ZIP downloaded from the published release has SHA-256 `2811f19f36cebac78747a7de8d6890f65aa14770d277d6811379f2ec1a8a06ab`, the one built, smoke-tested and tested in the virtual machine. The tag is on 9e8333c, where CI passed on `main` and on the tag.
 
