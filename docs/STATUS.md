@@ -2,7 +2,7 @@
 
 Read docs/spec, README, docs/DECISIONS.md and the latest review in docs/reviews before making changes. Do not commit private data. Do not make destructive changes, schema changes or commits without owner approval.
 
-## Current work: a first guide for new users (D-079; committed on its branch, not pushed)
+## Current work: a first guide for new users (D-079; on `main`)
 
 - New `docs/GETTING_STARTED.md`: what the app is, eight first steps (start, look around, new project from the template, Overview, a task, a milestone review, budget, backup and quit), each page in a few lines, and "Good to know". Page, button and field names were read from `frontend/src`; the steps were not clicked through in the running app.
 - `README.md` links it under "Your first project" and "Documentation". `tests/test_licences.py` has it in `PUBLIC`. `docs/USER_GUIDE.md` is unchanged.
