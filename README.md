@@ -4,11 +4,11 @@ A local workspace for planning, producing and launching an indie game: roadmap a
 
 It runs on your own computer and opens in your browser. It needs no account, no internet connection, no paid service and no AI, and it never posts, sends or changes anything on its own. Your projects stay in one database on your computer, with backups you can restore.
 
-**Status:** version 0.1.0, a pre-release, for Windows (tested on Windows 11). The Windows package is not signed. What changed is in [CHANGELOG.md](CHANGELOG.md).
+**Status:** version 0.1.1, a pre-release, for Windows (tested on Windows 11). The Windows package is not signed. What changed is in [CHANGELOG.md](CHANGELOG.md).
 
 ## Install the Windows package
 
-1. Download `LaunchControl-<version>-windows-x64.zip` and the `.sha256` file beside it. Check the download in PowerShell: `Get-FileHash LaunchControl-<version>-windows-x64.zip -Algorithm SHA256` must print the checksum in the `.sha256` file.
+1. From the repository's **Releases** page on GitHub, download `LaunchControl-<version>-windows-x64.zip` and the `.sha256` file beside it. Check the download in PowerShell: `Get-FileHash LaunchControl-<version>-windows-x64.zip -Algorithm SHA256` must print the checksum in the `.sha256` file.
 2. Extract the whole ZIP to a folder you own, for example `Documents\LaunchControl`. Administrator rights are not needed, and nothing else is installed.
 3. Double-click `LaunchControl.exe`. A console window opens, and your browser opens once the program is ready. Keep the window open while you work. To stop, click **Quit** in the app, or press Ctrl+C in the console window.
 

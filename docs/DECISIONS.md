@@ -2,6 +2,15 @@
 
 Newest first. Each entry: date, decision, rationale, consequences. Supersede entries rather than editing them.
 
+## 2026-12-12 — 0.1.1, the first public release
+
+**D-077 Work continues in the public repository, and 0.1.1 is its first release.** Owner-decided on 2026-12-12; the wording of the documents is the builder's. No change to the program, the schema, the API or the dependencies: only the version number.
+- **The public repository is where work happens** (owner). The private one is a frozen record: it keeps the history before 0.1.1, the `v0.1.0` tag and the 0.1.0 release. *Rejected:* keeping both in step, which commits every change twice.
+- **Nothing of the old history goes to the public repository.** In the owner's working folder it is a branch of its own and a second remote, and the old tag is not kept there, so that pushing all tags cannot publish it. docs/RELEASE.md says so under "Not part of a release".
+- **0.1.1 rather than publishing the 0.1.0 package**: that package's `BUILD.txt` names a commit that is not public (D-076). The new package is built from the public repository by docs/RELEASE.md, whose steps are unchanged; its introduction now describes a public release.
+- **The changelog entry says that only the version number changed**, and repeats the known limitation of D-075, which is still unexplained.
+- **`frontend/package.json` keeps its own version**, 0.1.0: it names the UI's build package, which is not shipped, and changing it changes the lock.
+
 ## 2026-12-12 — Before a public repository: the history check
 
 **D-076 The public repository starts from a fresh history; this one stays private.** Owner-decided on 2026-12-12 after a check of the whole history (docs/RELEASE.md, "Not part of a release"). No change to the program, the schema, the API or the package.

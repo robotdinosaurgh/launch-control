@@ -2,7 +2,29 @@
 
 Read docs/spec, README, docs/DECISIONS.md and the latest review in docs/reviews before making changes. Do not commit private data. Do not make destructive changes, schema changes or commits without owner approval.
 
-## Current work: the public repository (D-076)
+## Current work: 0.1.1, the first public release (D-077; in progress)
+
+**Owner decisions (2026-12-12):** work continues in the public repository; the private one is a frozen record. 0.1.1 is released from the public repository by docs/RELEASE.md.
+
+**Branch:** `release-0.1.1` from `main` @ 1dca2ff. No schema, API, UI or dependency change.
+
+**Changed:** `__version__` is 0.1.1 (and the health test, and `docs/openapi.json`, regenerated). `CHANGELOG.md`: an entry for 0.1.1, not yet dated. `README.md`: the version, and where the package is downloaded. `docs/RELEASE.md`: a public release; the old history never goes to the public repository. `docs/DEVELOPMENT.md`: the version. D-077.
+
+**Working folder:** `origin` is the public repository and `main` follows it. The private repository is the remote `private`, its history the branch `private-main`; the local `v0.1.0` tag was removed and tags of `private` are not fetched.
+
+**Checks run (2026-12-12, on the uncommitted tree of this branch):**
+- `.venv\Scripts\python.exe -m unittest discover -s tests`: **Ran 1131 tests in 623.226s: OK (skipped=1)**, browser tests included.
+- `uvx ruff@0.14.10 format --check --line-length 120 .`: 146 files already formatted. `uvx ruff@0.14.10 check --select F .`: All checks passed. `uvx mypy@2.4.1`: no issues found in 78 source files.
+- `scripts\check_package.py --private-words <list>` on the working tree: 106 files read, 0 found.
+- `npm run build` was not run: nothing in `frontend/` changed, and CI rebuilds `static/`.
+
+**Trial package (2026-12-12; not the release package):** `build_windows.py --private-words <list>` from the uncommitted tree: 735 files read, 0 found; `dist\LaunchControl-0.1.1-windows-x64.zip`, 735 files, 16,373,898 bytes, SHA-256 `4a3b1647d91c5d9650ce2e4f3aeec42811a16411896fe1482e17383e56088431`. `smoke_package.py` on it: "All package smoke checks passed." Its `BUILD.txt` says the tree was modified, so it cannot be released.
+
+**Not done:** docs/RELEASE.md from step 1: the release commit that dates the changelog entry with the day of the tag, the build from it, the smoke, the owner's checklist in the virtual machine, `main` and the tag, the release check, the push and the draft, which the owner publishes. CI passed on the public repository's 1dca2ff.
+
+**Next:** the release commit, dated 2026-12-13, the day the owner chose for the release.
+
+## Previous: the public repository (D-076)
 
 **History check (2026-12-12):** the whole history of this repository was read with `check_package.py`'s rules and the owner's private words: 76 commits, the `v0.1.0` tag, 1,062 file versions, every message, 9 dangling local commits, the release notes and the logs of 36 CI runs. No token, key, data file or real user path. Found: the private project's name in five files (seven lines) since the baseline commit, and the owner's GitHub account name as the author of every commit and in every CI log.
 

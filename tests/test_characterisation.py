@@ -26,7 +26,7 @@ from launch_control.services import backups as backup_svc
 class SecurityTests(AppTestCase):
     def test_health_needs_no_session(self):
         r = self.client().get("/api/health")
-        self.assertEqual(r.json(), {"status": "ok", "version": "0.1.0"})
+        self.assertEqual(r.json(), {"status": "ok", "version": "0.1.1"})
 
     def test_rejects_wrong_host_and_origin(self):
         self.assertEqual(self.c.get("/api/v1/projects", headers={"host": "evil.test"}).status_code, 403)

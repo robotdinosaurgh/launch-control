@@ -1,6 +1,6 @@
 # Releasing Launch Control
 
-How a version is released (LC-19c, D-074). For 0.1.0 the release is **private**: a GitHub Release in the private repository, with the Windows package and its checksum. Making the repository or a release public is a later decision of the owner.
+How a version is released (LC-19c, D-074; public since 0.1.1, D-077). A release is a GitHub Release in the public repository, with the Windows package and its checksum. The commands below show 0.1.0; use the version being released. 0.1.0 itself was released privately, before the repository was public.
 
 Every step records its evidence (a command and its actual output, a file and its SHA-256, a checklist with pass or fail). The evidence goes into `docs/STATUS.md`. A step without evidence has not happened.
 
@@ -68,7 +68,7 @@ With the owner's approval of each:
 git push origin main v0.1.0
 gh release create v0.1.0 --draft --verify-tag --title "Launch Control 0.1.0" --notes-file dist\LaunchControl-0.1.0-release-notes.md dist\LaunchControl-0.1.0-windows-x64.zip dist\LaunchControl-0.1.0-windows-x64.zip.sha256
 ```
-The release is a draft until the owner publishes it on GitHub. In a private repository, a published release is seen only by those with access to the repository. Check that CI passed on the pushed `main`. Download the ZIP from the draft and compare its SHA-256 with the `.sha256`.
+The release is a draft until the owner publishes it on GitHub. A draft is seen only by those who can write to the repository; a published release is public. Check that CI passed on the pushed `main`. Download the ZIP from the draft and compare its SHA-256 with the `.sha256`.
 
 ## 8. Evidence
 In `docs/STATUS.md`, in a commit on `main` after the tag: the date, the tag and its commit, the ZIP's name, size and SHA-256, and the results of steps 2–7. Paths to the evidence (the checklist's notes, the commands' output) are included where they are kept.
@@ -76,4 +76,4 @@ In `docs/STATUS.md`, in a commit on `main` after the tag: the date, the tag and 
 ## Not part of a release
 - Signing the program. It is not signed, and `packaging/README.txt` says what SmartScreen and antivirus programs do.
 - A separate source archive. The source is the tag, and its commit hash identifies it.
-- Making anything public. Before the repository is made public, its whole history must be checked: the spec, `CLAUDE.md` and the decision log name the owner's private project, and the baseline commit holds the private alpha as received.
+- The history before 0.1.1. It stays in the owner's private repository (D-076). Never push a branch or a tag of it to the public repository: it names the owner's private project.

@@ -2,6 +2,17 @@
 
 All notable changes to Launch Control. The version is `__version__` in `launch_control/__init__.py`; the Windows package carries it in its name.
 
+## 0.1.1 — not yet released
+
+The first public version. The program works as 0.1.0 does; only its version number changed.
+
+- The source is public, in a repository that starts with this version's files. 0.1.0 was released privately and its package is not published.
+- The copyright notice in `LICENSE`, `NOTICE` and `README.md` names the author's GitHub account.
+- Security problems can be reported privately through the repository's **Security** tab; see [SECURITY.md](SECURITY.md).
+
+### Known limitations
+- An automated test of archiving a resource failed once on CI, and its cause is not known. If archiving a resource shows no "Archived" notice, reload the page and check the list.
+
 ## 0.1.0 — 2026-12-12
 
 The first version: a local, single-user workspace for planning, producing and launching an indie game. It runs on Windows, offline, with no account, and keeps every project in one SQLite database on your computer.
