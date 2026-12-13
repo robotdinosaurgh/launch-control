@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.pyc
+*.sqlite*
+.env
+backups/
+*.zip
+.claude/settings.local.json
+.claude/handoffs/
+test-results/
+playwright-report/
+
+frontend/node_modules/
+
+# Windows package (LC-18d): build tools, PyInstaller output and the ZIP
+.venv-build/
+build/
+dist/

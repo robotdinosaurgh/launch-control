@@ -1,0 +1,65 @@
+# Continuous integration (GA-12, D-026). Runs the same checks as a ticket's local run:
+# formatting, pyflakes rules, types, the compiled UI and the full unittest suite, including the browser tests on the
+# Microsoft Edge that ships with the Windows runner. No private data or secrets are used.
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      # Actions are pinned by commit hash; the tag is noted beside each one.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install locked development dependencies
+        run: python -m pip install --require-hashes -r requirements-dev.lock
+
+      - name: Format check
+        run: pipx run ruff==0.14.10 format --check --line-length 120 .
+
+      - name: Pyflakes rules
+        run: pipx run ruff==0.14.10 check --select F .
+
+      # mypy reads the installed packages' types, so it is pointed at the interpreter they are installed in.
+      - name: Type check
+        run: pipx run mypy==2.4.1 --python-executable (python -c "import sys; print(sys.executable)")
+
+      # Node is needed only to check the UI build: the app itself runs from the committed files in static/.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.24.0
+          package-manager-cache: false
+
+      - name: Install locked UI build packages
+        working-directory: frontend
+        run: npm ci --ignore-scripts --no-fund
+
+      - name: UI type check and build
+        working-directory: frontend
+        run: npm run build
+
+      - name: Compiled UI matches its sources
+        run: |
+          git status --porcelain -- static
+          if (git status --porcelain -- static) { throw "static/ is not what frontend/ builds: run npm run build and commit static/" }
+
+      - name: Unit, integration and browser tests
+        run: python -m unittest discover -s tests -v

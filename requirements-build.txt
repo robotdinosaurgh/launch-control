@@ -1,0 +1,3 @@
+# Build-only dependency of the Windows package (LC-18d, D-071). Never installed with the app.
+# scripts\build_windows.py installs requirements.lock and requirements-build.lock into .venv-build.
+pyinstaller==6.22.3

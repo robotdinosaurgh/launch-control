@@ -1,0 +1,27 @@
+/* The calendar library's own colours, set to the app's. */
+#calendar {
+  --fc-classic-background: #1b2839;
+  --fc-classic-foreground: #e4ebf5;
+  --fc-classic-muted-foreground: #aabbd0;
+  --fc-classic-faint-foreground: #aabbd0;
+  --fc-classic-border: #34465d;
+  --fc-classic-strong-border: #52657c;
+  --fc-classic-button: #25364a;
+  --fc-classic-button-border: #70849b;
+  --fc-classic-button-strong: #36516e;
+  --fc-classic-button-strong-border: #ffd18b;
+  --fc-classic-today: #ffd18b22;
+  --fc-classic-event: #2d5a88;
+  --fc-classic-event-contrast: #fff;
+}
+/* An agenda has room for the whole title: let it wrap instead of cutting off the state at its end. */
+#calendar .lc-agenda > div > div:last-child {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#monthonly {
+  padding-left: 18px;
+}
+#monthonly li {
+  margin: 6px 0;
+}

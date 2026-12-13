@@ -1,0 +1,23 @@
+Launch Control
+Copyright (c) 2026 robotdinosaurgh
+
+Launch Control is licensed under the MIT License; see LICENSE.
+
+"Launch Control" is a working name. It is not a registered trademark, and the MIT License grants no right to
+use the name or the copyright holder's name to endorse or promote other products.
+
+Third-party software
+--------------------
+Launch Control uses software by others, each part under its own licence. All of them are permissive: MIT,
+BSD-2-Clause, BSD-3-Clause, Apache-2.0, PSF-2.0, ISC, Zlib, 0BSD, bzip2-1.0.6 or the public domain, and
+PyInstaller's bootloader, which is GPL-2.0-or-later with an exception that allows it to start programs under
+any licence.
+
+- In the Windows package: the folder "licenses" holds the licence of every part, and its README.txt lists
+  each part with its version and licence. The licences of the user interface's packages are in
+  _internal\static\licenses.md.
+- In the source repository: docs/DEPENDENCIES.md lists every package, including those used only to build or
+  test Launch Control; static/licenses.md holds the notices of the packages compiled into the user interface;
+  packaging/licenses holds the notices of the libraries of the Python runtime that the package contains.
+
+None of the Apache-2.0 packages that Launch Control ships has a NOTICE file of its own.

@@ -1,0 +1,4 @@
+SQLite (sqlite3.dll)
+
+The SQLite source code is in the public domain: its authors have dedicated it to the public domain, and it
+needs no licence. See https://sqlite.org/copyright.html.

@@ -1,0 +1,6 @@
+# Development and test dependencies. Install with:
+#   .venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+-r requirements.txt
+httpx==0.29.0
+# Browser end-to-end tests (D-003, D-023): drive the installed Microsoft Edge; no browser download.
+playwright==1.65.3

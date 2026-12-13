@@ -1,0 +1,367 @@
+{
+  "format": "launch-control-template",
+  "version": 1,
+  "name": "Indie game, from prototype to release",
+  "description": "Six milestones from a prototype to a review a month after the release, about thirty tasks, risks to score, a release checklist and a short guide. Nothing has a date until you plan the release.",
+  "database_version": 7,
+  "release_gate": "gate-release-candidate",
+  "tables": {
+    "milestones": [
+      {
+        "id": "gate-prototype",
+        "title": "Prototype",
+        "acceptance_criteria": "The core loop can be played from start to end in one sitting. At least five people outside the team have played it, and what they did is recorded on the Playtests page."
+      },
+      {
+        "id": "gate-vertical-slice",
+        "title": "Vertical slice",
+        "acceptance_criteria": "One level or area is at release quality in art, sound and feel. The scope for the release is written down and estimated."
+      },
+      {
+        "id": "gate-content-complete",
+        "title": "Content complete",
+        "acceptance_criteria": "Every level, system and feature planned for the release is in the game, even if it is not polished. Anything added after this gate has a decision of its own."
+      },
+      {
+        "id": "gate-beta",
+        "title": "Beta",
+        "acceptance_criteria": "The game has been played from start to end in recorded playtests. No critical issue is unresolved, and every asset has a recorded origin and licence."
+      },
+      {
+        "id": "gate-release-candidate",
+        "title": "Release candidate",
+        "acceptance_criteria": "The build that would be released passes every required check of the release checklist, has no unresolved critical issue, and uses no asset without cleared rights.",
+        "relative_days": -7
+      },
+      {
+        "id": "gate-launch-review",
+        "title": "Review of the first month",
+        "acceptance_criteria": "Sales, reviews, refunds and crash reports of the first month are read, and what to do about them is recorded on the Decisions page.",
+        "relative_days": 30
+      }
+    ],
+    "tasks": [
+      {
+        "id": "task-pitch",
+        "title": "Write a one-page pitch",
+        "workstream": "Design",
+        "priority": "P0",
+        "milestone_id": "gate-prototype",
+        "acceptance_criteria": "Genre, what the player does, the core loop and who the game is for fit on one page."
+      },
+      {
+        "id": "task-engine",
+        "title": "Choose the engine and tools",
+        "workstream": "Engineering",
+        "priority": "P0",
+        "milestone_id": "gate-prototype",
+        "acceptance_criteria": "The choice and its reasons are recorded on the Decisions page."
+      },
+      {
+        "id": "task-source-control",
+        "title": "Set up version control and an offline copy of the source",
+        "workstream": "Engineering",
+        "priority": "P0",
+        "milestone_id": "gate-prototype",
+        "acceptance_criteria": "Every change is committed, and a copy of the repository is kept on another disk."
+      },
+      {
+        "id": "task-core-loop",
+        "title": "Build the core loop",
+        "workstream": "Engineering",
+        "priority": "P0",
+        "milestone_id": "gate-prototype",
+        "acceptance_criteria": "The loop can be played from start to end with placeholder art and sound."
+      },
+      {
+        "id": "task-prototype-playtests",
+        "title": "Run five prototype playtests",
+        "workstream": "Production",
+        "priority": "P0",
+        "milestone_id": "gate-prototype",
+        "acceptance_criteria": "Five sessions are on the Playtests page, each with what was observed apart from what the tester said."
+      },
+      {
+        "id": "task-scope",
+        "title": "Write down the scope for the release",
+        "workstream": "Production",
+        "priority": "P0",
+        "milestone_id": "gate-vertical-slice",
+        "acceptance_criteria": "Every feature and the amount of content for the release are listed with estimates. What is left out is listed too."
+      },
+      {
+        "id": "task-art-direction",
+        "title": "Settle the art direction",
+        "workstream": "Art",
+        "priority": "P1",
+        "milestone_id": "gate-vertical-slice",
+        "acceptance_criteria": "A reference sheet shows the style, palette and scale that every new asset follows."
+      },
+      {
+        "id": "task-audio-direction",
+        "title": "Settle the sound and music direction",
+        "workstream": "Audio",
+        "priority": "P2",
+        "milestone_id": "gate-vertical-slice",
+        "acceptance_criteria": "Reference tracks and sounds are chosen, and it is decided which are made and which are licensed."
+      },
+      {
+        "id": "task-budget",
+        "title": "Set the budget",
+        "workstream": "Business",
+        "priority": "P1",
+        "milestone_id": "gate-vertical-slice",
+        "acceptance_criteria": "A budget and its allocations are entered on the Budget page, and the scenario calculator shows how long the money lasts."
+      },
+      {
+        "id": "task-vertical-slice",
+        "title": "Build one area at release quality",
+        "workstream": "Engineering",
+        "priority": "P0",
+        "milestone_id": "gate-vertical-slice",
+        "acceptance_criteria": "One level or area has final art, sound, menus and feel, and plays without known defects."
+      },
+      {
+        "id": "task-content",
+        "title": "Build all planned content",
+        "workstream": "Design",
+        "priority": "P0",
+        "milestone_id": "gate-content-complete",
+        "acceptance_criteria": "Every level, character and item on the scope list is in the game."
+      },
+      {
+        "id": "task-systems",
+        "title": "Finish saving, settings and menus",
+        "workstream": "Engineering",
+        "priority": "P0",
+        "milestone_id": "gate-content-complete",
+        "acceptance_criteria": "A game can be saved, loaded, and continued after the game is closed. Every setting is kept after a restart."
+      },
+      {
+        "id": "task-accessibility",
+        "title": "Add accessibility options",
+        "workstream": "Design",
+        "priority": "P1",
+        "milestone_id": "gate-content-complete",
+        "acceptance_criteria": "Controls can be remapped, text can be made larger, and speech has subtitles."
+      },
+      {
+        "id": "task-asset-records",
+        "title": "Record the origin and licence of every asset",
+        "workstream": "Production",
+        "priority": "P0",
+        "milestone_id": "gate-content-complete",
+        "acceptance_criteria": "Every asset in the game is on the Assets page with where it comes from and its licence."
+      },
+      {
+        "id": "task-languages",
+        "title": "Decide which languages the game has at release",
+        "workstream": "Business",
+        "priority": "P2",
+        "milestone_id": "gate-content-complete",
+        "acceptance_criteria": "The decision and its cost are recorded on the Decisions page."
+      },
+      {
+        "id": "task-full-playtests",
+        "title": "Run playtests from start to end",
+        "workstream": "Production",
+        "priority": "P0",
+        "milestone_id": "gate-beta",
+        "acceptance_criteria": "At least three testers finish the game, and their sessions are on the Playtests page."
+      },
+      {
+        "id": "task-critical-issues",
+        "title": "Fix every critical issue",
+        "workstream": "Engineering",
+        "priority": "P0",
+        "milestone_id": "gate-beta",
+        "acceptance_criteria": "No issue rated critical is unresolved on the Issues page, and each fix is verified."
+      },
+      {
+        "id": "task-performance",
+        "title": "Check performance on the slowest supported computer",
+        "workstream": "Engineering",
+        "priority": "P1",
+        "milestone_id": "gate-beta",
+        "acceptance_criteria": "The minimum requirements on the store page are those of a computer the game was played on."
+      },
+      {
+        "id": "task-asset-rights",
+        "title": "Clear the rights of every asset",
+        "workstream": "Production",
+        "priority": "P0",
+        "milestone_id": "gate-beta",
+        "acceptance_criteria": "Every asset on the Assets page is reviewed as cleared, with its evidence attached."
+      },
+      {
+        "id": "task-store-art",
+        "title": "Make the store art and screenshots",
+        "workstream": "Marketing",
+        "priority": "P0",
+        "acceptance_criteria": "Every image size that the store asks for exists, and the screenshots are from the game as it is."
+      },
+      {
+        "id": "task-store-page",
+        "title": "Publish the store page",
+        "workstream": "Marketing",
+        "priority": "P0",
+        "relative_days": -120,
+        "acceptance_criteria": "The page is public, with a description, the store art and the screenshots."
+      },
+      {
+        "id": "task-trailer",
+        "title": "Make the trailer",
+        "workstream": "Marketing",
+        "priority": "P1",
+        "relative_days": -60,
+        "acceptance_criteria": "A trailer of footage from the game, with music whose licence is on the Assets page."
+      },
+      {
+        "id": "task-press-kit",
+        "title": "Prepare the press kit",
+        "workstream": "Marketing",
+        "priority": "P1",
+        "relative_days": -30,
+        "acceptance_criteria": "Description, facts, screenshots, logo, trailer and a contact address are in one place."
+      },
+      {
+        "id": "task-creators",
+        "title": "Contact creators whose audience fits the game",
+        "workstream": "Marketing",
+        "priority": "P2",
+        "relative_days": -21,
+        "acceptance_criteria": "Each contact is on the Creators page, with their policy on games made with AI checked. Nothing is sent in bulk."
+      },
+      {
+        "id": "task-age-ratings",
+        "title": "Get the age ratings the stores ask for",
+        "workstream": "Business",
+        "priority": "P1",
+        "acceptance_criteria": "Every store the game is released on has the rating it needs."
+      },
+      {
+        "id": "task-store-review",
+        "title": "Submit the build for the store's review",
+        "workstream": "Release",
+        "priority": "P0",
+        "milestone_id": "gate-release-candidate",
+        "relative_days": -21,
+        "acceptance_criteria": "The store has approved the build and the store page for release."
+      },
+      {
+        "id": "task-release-build",
+        "title": "Upload the release build",
+        "workstream": "Release",
+        "priority": "P0",
+        "milestone_id": "gate-release-candidate",
+        "relative_days": -3,
+        "acceptance_criteria": "The build that passed the release gate is uploaded, set to be released on the day, and a copy is kept offline."
+      },
+      {
+        "id": "task-launch-review",
+        "title": "Hold the review of the first month",
+        "workstream": "Production",
+        "priority": "P1",
+        "milestone_id": "gate-launch-review",
+        "relative_days": 30,
+        "acceptance_criteria": "The review is recorded with what was decided about updates."
+      }
+    ],
+    "task_dependencies": [
+      { "task_id": "task-core-loop", "predecessor_id": "task-pitch" },
+      { "task_id": "task-core-loop", "predecessor_id": "task-engine" },
+      { "task_id": "task-prototype-playtests", "predecessor_id": "task-core-loop" },
+      { "task_id": "task-scope", "predecessor_id": "task-prototype-playtests" },
+      { "task_id": "task-art-direction", "predecessor_id": "task-pitch" },
+      { "task_id": "task-vertical-slice", "predecessor_id": "task-scope" },
+      { "task_id": "task-vertical-slice", "predecessor_id": "task-art-direction" },
+      { "task_id": "task-content", "predecessor_id": "task-vertical-slice" },
+      { "task_id": "task-systems", "predecessor_id": "task-vertical-slice" },
+      { "task_id": "task-full-playtests", "predecessor_id": "task-content" },
+      { "task_id": "task-full-playtests", "predecessor_id": "task-systems" },
+      { "task_id": "task-critical-issues", "predecessor_id": "task-full-playtests" },
+      { "task_id": "task-asset-rights", "predecessor_id": "task-asset-records" },
+      { "task_id": "task-store-page", "predecessor_id": "task-store-art" },
+      { "task_id": "task-store-art", "predecessor_id": "task-art-direction" },
+      { "task_id": "task-trailer", "predecessor_id": "task-vertical-slice" },
+      { "task_id": "task-press-kit", "predecessor_id": "task-trailer" },
+      { "task_id": "task-store-review", "predecessor_id": "task-critical-issues" },
+      { "task_id": "task-store-review", "predecessor_id": "task-age-ratings" },
+      { "task_id": "task-release-build", "predecessor_id": "task-store-review" },
+      { "task_id": "task-release-build", "predecessor_id": "task-asset-rights" }
+    ],
+    "risks": [
+      {
+        "id": "risk-scope",
+        "title": "The scope grows faster than the time to build it",
+        "status": "open",
+        "mitigation": "Keep to the scope list of the vertical slice. Anything new gets a decision, and something else leaves the list for it.",
+        "trigger": "The estimate for content complete moves twice."
+      },
+      {
+        "id": "risk-money",
+        "title": "The money runs out before the release",
+        "status": "open",
+        "mitigation": "Keep the budget current and look at the scenario calculator in each weekly review.",
+        "trigger": "Less than three months of money is left with more than three months of work."
+      },
+      {
+        "id": "risk-rights",
+        "title": "The rights of an asset are unclear at the release",
+        "status": "open",
+        "mitigation": "Record the origin and licence of an asset when it is added, not at the end.",
+        "trigger": "An asset is still Unknown on the Assets page at the beta."
+      },
+      {
+        "id": "risk-store-review",
+        "title": "The store's review refuses the build or the page",
+        "status": "open",
+        "mitigation": "Read the store's rules before the store page is made, and submit with weeks to spare.",
+        "trigger": "The store asks for changes."
+      },
+      {
+        "id": "risk-core-loop",
+        "title": "Players do not understand or enjoy the core loop",
+        "status": "open",
+        "mitigation": "Playtest the prototype before the vertical slice, and watch what testers do rather than only what they say.",
+        "trigger": "Most testers stop before the end of the first session."
+      },
+      {
+        "id": "risk-health",
+        "title": "Illness or exhaustion stops the work for weeks",
+        "status": "open",
+        "mitigation": "Plan rest in each weekly review, and keep the plan so that someone else could read it.",
+        "trigger": "Two weekly reviews in a row are skipped."
+      }
+    ],
+    "release_checks": [
+      { "id": "check-playthrough", "kind": "gate", "required": 1, "status": "open", "title": "The release build can be played from start to end" },
+      { "id": "check-saves", "kind": "gate", "required": 1, "status": "open", "title": "Saved games of the previous build still load" },
+      { "id": "check-credits", "kind": "gate", "required": 1, "status": "open", "title": "Credits and licence notices are in the game" },
+      { "id": "check-store", "kind": "gate", "required": 1, "status": "open", "title": "The store page, price and release day are set" },
+      { "id": "check-backup", "kind": "gate", "required": 1, "status": "open", "title": "The source and the release build are copied to another disk" },
+      { "id": "check-ratings", "kind": "gate", "required": 0, "status": "open", "title": "Every store has the age rating it needs" },
+      { "id": "launch-release-time", "kind": "launch", "required": 0, "relative_days": -1, "status": "open", "title": "Check the time at which the game is released" },
+      { "id": "launch-announce", "kind": "launch", "required": 0, "relative_days": 0, "status": "open", "title": "Publish the release announcement" },
+      { "id": "launch-watch", "kind": "launch", "required": 0, "relative_days": 0, "status": "open", "title": "Watch crash reports and the store's forum" },
+      { "id": "support-crashes", "kind": "support", "required": 0, "relative_days": 1, "status": "open", "title": "Read the crash reports and fix what stops play" },
+      { "id": "support-first-week", "kind": "support", "required": 0, "relative_days": 7, "status": "open", "title": "Read the reviews and refunds of the first week" },
+      { "id": "support-first-update", "kind": "support", "required": 0, "relative_days": 14, "status": "open", "title": "Decide what the first update fixes" }
+    ],
+    "decisions": [
+      {
+        "id": "decision-engine",
+        "question": "Which engine and tools will the game use?",
+        "alternatives": "List the engines you considered, with what each costs and what you already know."
+      }
+    ],
+    "resources": [
+      {
+        "id": "guide-template",
+        "title": "How to use this template",
+        "tags_json": "[\"template\"]",
+        "body_markdown": "# How to use this template\n\nThis project started from a template. Everything in it is a suggestion: change it, or archive what does not fit your game.\n\n## Dates\n\nNothing has a date yet. Some tasks, two milestones and the launch and support lists are counted from the release. Once you enter a planned release day on the **Release** page, they get their days, and you can see them on the **Calendar**. Change the days of any of them to fit your plan.\n\n## What is left for you\n\n- **Estimates** are empty, because only you know how long the work takes.\n- **Risks** are not scored. Give each a likelihood and an impact from 1 to 5, and add your own.\n- **The budget** is empty. Set it on the **Budget** page.\n- **The release gate** is the milestone *Release candidate*. It does not pass while a required check, an asset without cleared rights or a critical issue is open.\n\n## Weekly\n\nWrite a weekly review on the **Reviews** page: what you did, what blocked you, and the three things for next week."
+      }
+    ]
+  }
+}
