@@ -2,7 +2,7 @@
 
 All notable changes to Launch Control. The version is `__version__` in `launch_control/__init__.py`; the Windows package carries it in its name.
 
-## 0.1.1 — not yet released
+## 0.1.1 — 2026-12-13
 
 The first public version. The program works as 0.1.0 does; only its version number changed.
 

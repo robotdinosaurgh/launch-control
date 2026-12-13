@@ -2,13 +2,15 @@
 
 Read docs/spec, README, docs/DECISIONS.md and the latest review in docs/reviews before making changes. Do not commit private data. Do not make destructive changes, schema changes or commits without owner approval.
 
-## Current work: 0.1.1, the first public release (D-077; in progress)
+## Current work: 0.1.1, the first public release (D-077; release candidate)
 
 **Owner decisions (2026-12-12):** work continues in the public repository; the private one is a frozen record. 0.1.1 is released from the public repository by docs/RELEASE.md.
 
+**Release candidate (docs/RELEASE.md, step 1):** the commit that dates `## 0.1.1 — 2026-12-13` in CHANGELOG.md, on `release-0.1.1`. The owner chose the day; the tag is made on it.
+
 **Branch:** `release-0.1.1` from `main` @ 1dca2ff. No schema, API, UI or dependency change.
 
-**Changed:** `__version__` is 0.1.1 (and the health test, and `docs/openapi.json`, regenerated). `CHANGELOG.md`: an entry for 0.1.1, not yet dated. `README.md`: the version, and where the package is downloaded. `docs/RELEASE.md`: a public release; the old history never goes to the public repository. `docs/DEVELOPMENT.md`: the version. D-077.
+**Changed:** `__version__` is 0.1.1 (and the health test, and `docs/openapi.json`, regenerated). `CHANGELOG.md`: an entry for 0.1.1. `README.md`: the version, and where the package is downloaded. `docs/RELEASE.md`: a public release; the old history never goes to the public repository. `docs/DEVELOPMENT.md`: the version. D-077.
 
 **Working folder:** `origin` is the public repository and `main` follows it. The private repository is the remote `private`, its history the branch `private-main`; the local `v0.1.0` tag was removed and tags of `private` are not fetched.
 
@@ -20,9 +22,9 @@ Read docs/spec, README, docs/DECISIONS.md and the latest review in docs/reviews 
 
 **Trial package (2026-12-12; not the release package):** `build_windows.py --private-words <list>` from the uncommitted tree: 735 files read, 0 found; `dist\LaunchControl-0.1.1-windows-x64.zip`, 735 files, 16,373,898 bytes, SHA-256 `4a3b1647d91c5d9650ce2e4f3aeec42811a16411896fe1482e17383e56088431`. `smoke_package.py` on it: "All package smoke checks passed." Its `BUILD.txt` says the tree was modified, so it cannot be released.
 
-**Not done:** docs/RELEASE.md from step 1: the release commit that dates the changelog entry with the day of the tag, the build from it, the smoke, the owner's checklist in the virtual machine, `main` and the tag, the release check, the push and the draft, which the owner publishes. CI passed on the public repository's 1dca2ff.
+**Not done:** docs/RELEASE.md from step 3: the build from the release commit, the smoke, the owner's checklist in the virtual machine, `main` and the tag, the release check, the push and the draft, which the owner publishes. CI passed on the public repository's 1dca2ff.
 
-**Next:** the release commit, dated 2026-12-13, the day the owner chose for the release.
+**Next:** the build and the smoke; then the owner's checklist in the virtual machine.
 
 ## Previous: the public repository (D-076)
 
