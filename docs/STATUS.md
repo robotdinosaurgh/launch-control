@@ -15,9 +15,11 @@ Read docs/spec, README, docs/DECISIONS.md and the latest review in docs/reviews 
 - `.venv\Scripts\python.exe -m unittest tests.test_licences tests.test_package_check tests.test_release`: **Ran 85 tests: OK** (with `tests.test_packaging`, after the holder changed). The whole suite was not run: only documents changed.
 - `scripts\check_package.py` on the working tree after the holder changed: with the private words, 106 files read, 3 found, the account name in `LICENSE`, `NOTICE` and `README.md`, as expected while it was on the list; `--without-private-words`: 106 files read, 0 found. After the owner took the account name off the list: with the private words, 106 files read, 0 found; on a copy of all 257 tracked files, the same 15 made-up paths in tests and no private word.
 
-**Repositories (owner-approved, 2026-12-12):** these changes are c1e83e3, fast-forwarded into `main` and pushed. The private repository was renamed `launch-control-private`, as GitHub ignores case in names; it keeps the whole history, the `v0.1.0` tag and the 0.1.0 release. The public repository `launch-control`, under the same account, starts from one first commit that holds this tree and no earlier history; no tag and no release are in it.
+**Repositories (owner-approved, 2026-12-12):** these changes are c1e83e3, fast-forwarded into `main` and pushed. The private repository was renamed `launch-control-private`, as GitHub ignores case in names; it keeps the whole history, the `v0.1.0` tag and the 0.1.0 release. The public repository `launch-control`, under the same account, starts from one first commit that holds this tree and no earlier history; no tag and no release are in it. That first commit is c1fb142 there; it is 701323f here, with the same files. GitHub private vulnerability reporting is on in the public repository (owner-approved; LC-19b), so SECURITY.md's way of reporting works.
 
-**Not done:** a public release: a new version built from the public repository, as the 0.1.0 package names commit 8793082, which will not be public. GitHub private vulnerability reporting, once the repository is public (LC-19b).
+**CI (2026-12-12):** passed on the public repository's first commit and on 701323f here. The run on c1e83e3 here was cancelled when 701323f was pushed; the two differ only in this file.
+
+**Not done:** a public release: a new version built from the public repository, as the 0.1.0 package names commit 8793082, which is not public. Until then the public repository has no package to download, though README.md describes installing one.
 
 **Next:** the owner decides: a public release (a new version, docs/RELEASE.md), and which repository work continues in.
 
