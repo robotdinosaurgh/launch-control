@@ -2,11 +2,29 @@
 
 Read docs/spec, README, docs/DECISIONS.md and the latest review in docs/reviews before making changes. Do not commit private data. Do not make destructive changes, schema changes or commits without owner approval.
 
-## Current work: 0.1.1, the first public release (D-077; release candidate)
+## Current work: 0.1.1 done — released, public (D-077, D-078)
+
+**Released (2026-12-13):** the owner published the GitHub Release `v0.1.1` in the public repository at 2026-12-13T09:14:40Z. Its files: `LaunchControl-0.1.1-windows-x64.zip` (16,372,180 bytes) and its `.sha256`. The ZIP downloaded from the published release has SHA-256 `2811f19f36cebac78747a7de8d6890f65aa14770d277d6811379f2ec1a8a06ab`, the one built, smoke-tested and tested in the virtual machine. The tag is on 9e8333c, where CI passed on `main` and on the tag.
+
+**Release evidence (docs/RELEASE.md; 2026-12-12 and 2026-12-13)**
+- Step 1: release candidate 9e8333c (CHANGELOG dated 2026-12-13, the day the owner chose), on 46d8423, which holds the changes below.
+- Step 2: the checks listed below under "Checks run", on the tree that became 46d8423. On 9e8333c: `tests.test_licences` and `tests.test_release`, 50 tests OK; `discover -p test_characterisation.py`, 37 tests OK. The whole suite was not run again on 9e8333c, which differs from the tested tree only in `CHANGELOG.md` and this file.
+- Step 3: `build_windows.py --private-words` (the owner's list) from the clean tree of 9e8333c: 735 files read, 0 found. `dist\LaunchControl-0.1.1-windows-x64.zip`, 735 files, 16,372,180 bytes, SHA-256 as above. `BUILD.txt`: 0.1.1, commit 9e8333c, "Source tree: clean".
+- Step 4: `smoke_package.py`: "All package smoke checks passed." `packaging/CHECKLIST.md` in a virtual machine (owner): VirtualBox 7.2.22 r175245; the machine of the 0.1.0 test, started from the snapshot "clean-standard" (D-078); Windows as in the 0.1.0 test, by the owner's report (Windows 11 Version 26H2, OS Build 26300.10251, evaluation); a standard local account; the ZIP copied in on a VHD. `where.exe python node py` found only the Microsoft Store alias. SHA-256 in the machine matched. Every step passed, as reported by the owner. No SmartScreen or antivirus reaction.
+- Step 5 (owner-approved): `main` fast-forwarded to 9e8333c; annotated tag `v0.1.1` there.
+- Step 6: `release.py --private-words`: "Launch Control 0.1.1: every check passed."
+- Release notes, at the owner's choice: not the short notes that `release.py` writes from the changelog entry, but the 0.1.0 notes with this version's file names and checksum, and a paragraph "Since 0.1.0". Public readers never saw the 0.1.0 notes. `check_package.py` with the private words on them: 1 file read, 0 found.
+- Step 7 (owner-approved): `git push origin main v0.1.1` (main 1dca2ff..9e8333c). `gh release create v0.1.1 --draft --verify-tag` with the notes, the ZIP and its `.sha256`: a draft, not a prerelease. The ZIP downloaded from the draft has the same SHA-256. The owner published it after CI passed.
+
+**Step 8 (this commit, on `main`):** this evidence; `packaging/CHECKLIST.md` describes the snapshot "clean-standard" and how to make the test folder without a clipboard (D-078).
+
+**Not done:** the cause of the archive failure (D-075). Windows 10 and other browsers are untested. The package is not signed. `frontend/package.json` still says 0.1.0 (D-077).
+
+**Next:** none planned. The owner decides what follows.
+
+## Previous: preparing 0.1.1 (D-077)
 
 **Owner decisions (2026-12-12):** work continues in the public repository; the private one is a frozen record. 0.1.1 is released from the public repository by docs/RELEASE.md.
-
-**Release candidate (docs/RELEASE.md, step 1):** the commit that dates `## 0.1.1 — 2026-12-13` in CHANGELOG.md, on `release-0.1.1`. The owner chose the day; the tag is made on it.
 
 **Branch:** `release-0.1.1` from `main` @ 1dca2ff. No schema, API, UI or dependency change.
 
@@ -22,9 +40,7 @@ Read docs/spec, README, docs/DECISIONS.md and the latest review in docs/reviews 
 
 **Trial package (2026-12-12; not the release package):** `build_windows.py --private-words <list>` from the uncommitted tree: 735 files read, 0 found; `dist\LaunchControl-0.1.1-windows-x64.zip`, 735 files, 16,373,898 bytes, SHA-256 `4a3b1647d91c5d9650ce2e4f3aeec42811a16411896fe1482e17383e56088431`. `smoke_package.py` on it: "All package smoke checks passed." Its `BUILD.txt` says the tree was modified, so it cannot be released.
 
-**Not done:** docs/RELEASE.md from step 3: the build from the release commit, the smoke, the owner's checklist in the virtual machine, `main` and the tag, the release check, the push and the draft, which the owner publishes. CI passed on the public repository's 1dca2ff.
-
-**Next:** the build and the smoke; then the owner's checklist in the virtual machine.
+CI passed on the public repository's 1dca2ff. The release itself is recorded above.
 
 ## Previous: the public repository (D-076)
 

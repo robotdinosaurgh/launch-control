@@ -22,7 +22,9 @@ offers for developers. Neither goes into the repository.
    computer does not have). Take a snapshot named "clean" before anything else, so every run starts from it.
 2. In the machine, create a **standard** local account and sign in to it. The evaluation image's own account is an
    administrator, and its image may contain developer tools: run "Before you start" in the standard account, and
-   record what `where.exe python node py` finds.
+   record what `where.exe python node py` finds. Sign in to the new account once, shut Windows down, and take a
+   second snapshot named "clean-standard" before anything else is copied in or run. Later runs start from it, so
+   the account is not made again; "clean" stays, because "clean-standard" is stored as changes to it.
 3. Copy the ZIP and its `.sha256` in without a shared folder, on a small virtual disk made with Windows' own tools:
    - On the host, open Disk Management (`diskmgmt.msc`, as an administrator of the host). Action, Create VHD: a file
      outside the repository (for example `Documents\lc-release.vhd`), 200 MB, VHD, fixed size.
@@ -31,11 +33,14 @@ offers for developers. Neither goes into the repository.
      machine at the same time.
    - With the machine turned off, in VirtualBox: Settings, Storage, the SATA controller, Add Hard Disk, and choose
      the VHD. Start the machine; the disk appears as a drive. Copy both files to the standard account's Downloads.
-   Attach it after taking the "clean" snapshot, so restoring the snapshot also removes it. Then turn the machine's
+   Attach it after taking the snapshots, so restoring a snapshot also removes it. Then turn the machine's
    network off in VirtualBox (Settings, Network, cable unplugged) for step 4.
-4. Run the steps below. Record the VirtualBox version, the image's name and Windows build, and the ZIP's SHA-256 as
-   the machine computed it.
-5. Restore the "clean" snapshot when done, so the next release starts from the same machine.
+4. Run the steps below. Record the VirtualBox version, the image's name and Windows build, the snapshot the run
+   started from, and the ZIP's SHA-256 as the machine computed it. Without Guest Additions nothing can be pasted
+   into the machine, so make the folder of step 1 in PowerShell from character codes:
+   `$d = "$HOME\Documents\L$([char]0xE4)unch Contr$([char]0xF6)l $([char]0x8A66)"`, then
+   `New-Item -ItemType Directory $d` and `Expand-Archive <zip> $d`.
+5. Restore the "clean-standard" snapshot when done, so the next release starts from the same machine.
 
 ## Steps
 | # | Do | Expect |

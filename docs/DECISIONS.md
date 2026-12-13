@@ -2,6 +2,10 @@
 
 Newest first. Each entry: date, decision, rationale, consequences. Supersede entries rather than editing them.
 
+## 2026-12-13 — The virtual machine's second snapshot
+
+**D-078 Release tests start from a snapshot that already has the standard account** (owner, 2026-12-13). "clean-standard" is "clean" plus the standard local account, signed in once, and nothing else; `packaging/CHECKLIST.md` says how it is made and that "clean" is kept. The 0.1.1 test started from it. *Why:* the account was made by hand for every run. The record of a run names its snapshot.
+
 ## 2026-12-12 — 0.1.1, the first public release
 
 **D-077 Work continues in the public repository, and 0.1.1 is its first release.** Owner-decided on 2026-12-12; the wording of the documents is the builder's. No change to the program, the schema, the API or the dependencies: only the version number.
